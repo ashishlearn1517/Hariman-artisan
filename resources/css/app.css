@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --sidebar-width: 280px;
+        --header-height: 70px;
+        --kt-container-width: 1280px;
+    }
+
+    html {
+        font-family: Inter, Figtree, ui-sans-serif, system-ui, sans-serif;
+    }
+
+    body {
+        @apply bg-slate-50 text-slate-900 antialiased;
+    }
+}
+
+@layer components {
+    .demo1 .header {
+        height: var(--header-height);
+    }
+
+    .demo1 .sidebar {
+        width: var(--sidebar-width);
+    }
+
+    .demo1.sidebar-collapse {
+        --sidebar-width: 80px;
+    }
+
+    .demo1 .sidebar,
+    .demo1 .header,
+    .demo1 .wrapper {
+        transition: width 0.3s ease, left 0.3s ease, padding-inline-start 0.3s ease;
+    }
+
+    .demo1.sidebar-fixed .wrapper {
+        padding-inline-start: var(--sidebar-width);
+    }
+
+    .demo1.sidebar-fixed.header-fixed .header {
+        left: var(--sidebar-width);
+    }
+
+    .demo1.header-fixed .wrapper {
+        padding-top: var(--header-height);
+    }
+
+    .ha-card {
+        @apply rounded-lg border border-slate-200 bg-white shadow-sm;
+    }
+
+    .ha-input {
+        @apply h-11 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100;
+    }
+
+    .ha-button {
+        @apply inline-flex h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .ha-button-primary {
+        @apply bg-brand-600 text-white hover:bg-brand-700;
+    }
+
+    .ha-button-light {
+        @apply border border-slate-200 bg-white text-slate-700 hover:bg-slate-50;
+    }
+
+    .sidebar-collapse .sidebar-label,
+    .sidebar-collapse .sidebar-chevron,
+    .sidebar-collapse .sidebar-children,
+    .sidebar-collapse .sidebar-footer {
+        @apply hidden;
+    }
+
+    .sidebar-collapse .sidebar-logo {
+        @apply w-10;
+    }
+
+    .sidebar-collapse .sidebar-logo img {
+        @apply max-w-none;
+        width: 132px;
+    }
+
+    .sidebar-collapse .sidebar-nav {
+        @apply px-3;
+    }
+
+    .sidebar-collapse .sidebar-link {
+        @apply justify-center px-2;
+    }
+
+    .kt-container-fixed {
+        @apply mx-auto w-full px-4 sm:px-6 lg:px-8;
+        max-width: var(--kt-container-width);
+    }
+
+    .kt-card {
+        @apply flex rounded-lg border border-slate-200 bg-white shadow-sm;
+    }
+
+    .kt-card-header {
+        @apply flex min-h-14 items-center justify-between gap-3 border-b border-slate-200 px-5 py-3;
+    }
+
+    .kt-card-title {
+        @apply text-base font-semibold text-slate-950;
+    }
+
+    .kt-card-content {
+        @apply p-5;
+    }
+
+    .kt-card-footer {
+        @apply flex min-h-12 items-center border-t border-slate-200 px-5 py-3;
+    }
+
+    .kt-btn {
+        @apply inline-flex h-9 items-center justify-center gap-2 rounded-md px-3 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .kt-btn-outline {
+        @apply border border-slate-200 bg-white text-slate-700 hover:bg-slate-50;
+    }
+
+    .kt-btn-primary {
+        @apply bg-brand-600 text-white hover:bg-brand-700;
+    }
+
+    .kt-btn-icon {
+        @apply w-9 px-0;
+    }
+
+    .kt-link {
+        @apply font-medium text-brand-600 hover:text-brand-700;
+    }
+
+    .kt-link-underlined {
+        @apply underline underline-offset-4;
+    }
+
+    .kt-link-dashed {
+        text-decoration-style: dashed;
+    }
+
+    .kt-badge {
+        @apply inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold;
+    }
+
+    .kt-badge-outline {
+        @apply border;
+    }
+
+    .kt-badge-success {
+        @apply border-emerald-200 bg-emerald-50 text-emerald-600;
+    }
+
+    .kt-input {
+        @apply flex h-9 items-center gap-2 rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-700;
+    }
+
+    .kt-input input {
+        @apply min-w-0 flex-1 border-0 bg-transparent p-0 text-sm outline-none ring-0 focus:ring-0;
+    }
+
+    .kt-table {
+        @apply w-full border-collapse text-left text-sm;
+    }
+
+    .kt-table th {
+        @apply border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold uppercase text-slate-500;
+    }
+
+    .kt-table td {
+        @apply border-b border-slate-200 px-4 py-4 align-middle;
+    }
+
+    .kt-checkbox {
+        @apply rounded border-slate-300 text-brand-600 focus:ring-brand-500;
+    }
+
+    .channel-stats-bg {
+        background-image: url('/metronic/media/images/2600x1600/bg-3.png');
+    }
+
+    .entry-callout-bg {
+        background-image: url('/metronic/media/images/2600x1600/2.png');
+    }
+
+    .text-mono {
+        @apply text-slate-950;
+    }
+
+    .text-secondary-foreground {
+        @apply text-slate-500;
+    }
+
+    .bg-accent\/50 {
+        background-color: rgb(248 250 252 / 0.75);
+    }
+
+    .bg-muted\/70 {
+        background-color: rgb(248 250 252 / 0.85);
+    }
+}
+
+@media (max-width: 1023px) {
+    .demo1.sidebar-fixed .wrapper {
+        padding-inline-start: 0;
+    }
+
+    .demo1.sidebar-fixed.header-fixed .header {
+        left: 0;
+    }
+}

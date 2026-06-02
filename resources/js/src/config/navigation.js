@@ -1,0 +1,60 @@
+import {
+    BarChart3,
+    Building2,
+    Factory,
+    PackageSearch,
+    PackagePlus,
+    Settings,
+    ShoppingCart,
+    Truck,
+} from 'lucide-react';
+
+export const navigationItems = [
+    {
+        label: 'Masters',
+        icon: PackagePlus,
+        children: [
+            { label: 'Unit Master', path: '/product-management/masters/units' },
+            { label: 'Material Category', path: '/product-management/masters/material-categories' },
+            { label: 'Material Master', path: '/product-management/masters/materials' },
+            { label: 'Product Category', path: '/product-management/masters/product-categories' },
+            { label: 'Product Type', path: '/product-management/masters/product-types' },
+            { label: 'Range Master', path: '/product-management/masters/ranges' },
+            { label: 'Collection Master', path: '/product-management/masters/collections' },
+            { label: 'Currency Master', path: '/product-management/masters/currencies' },
+            { label: 'Country Master', path: '/product-management/masters/countries' },
+            { label: 'Payment Terms', path: '/product-management/masters/payment-terms' },
+            { label: 'Shipping Method', path: '/product-management/masters/shipping-methods' },
+            { label: 'Port Master', path: '/product-management/masters/ports' },
+            { label: 'Warehouse Master', path: '/product-management/masters/warehouses' },
+            { label: 'Supplier Master', path: '/product-management/masters/suppliers' },
+            { label: 'Customer Master', path: '/product-management/masters/customers' },
+        ],
+    },
+    {
+        label: 'Products',
+        icon: PackageSearch,
+        children: [
+            { label: 'Registration', path: '/product-management/products' },
+            { label: 'Registered', path: '/product-management/registered' },
+        ],
+    },
+    { label: 'Inventory', path: '/inventory', icon: PackageSearch },
+    { label: 'Suppliers', path: '/suppliers', icon: Truck },
+    { label: 'Purchase', path: '/purchase', icon: ShoppingCart },
+    { label: 'Production', path: '/production', icon: Factory },
+    { label: 'Reports', path: '/reports', icon: BarChart3 },
+    {
+        label: 'Administration',
+        icon: Building2,
+        children: [
+            { label: 'Company Profile', path: '/administration/company-profile' },
+            { label: 'Department Master', path: '/administration/departments' },
+            { label: 'Designation Master', path: '/administration/designations' },
+            { label: 'Users', path: '/administration/users' },
+            { label: 'Roles', path: '/administration/roles' },
+            { label: 'Permissions', path: '/administration/permissions' },
+        ],
+    },
+    { label: 'Settings', path: '/settings', icon: Settings },
+];

@@ -1,0 +1,17 @@
+export const productMasters = {
+    units: { title: 'Unit Master', code: 'unit_code', name: 'unit_name' },
+    'material-categories': { title: 'Material Category Master', code: 'material_category_code', name: 'material_category_name' },
+    materials: { title: 'Material Master', code: 'material_code', name: 'material_name', extra: [{ name: 'material_category_id', label: 'Material Category', lookup: 'material_categories', labelKey: 'material_category_name' }] },
+    'product-categories': { title: 'Product Category Master', code: 'category_code', name: 'category_name' },
+    'product-types': { title: 'Product Type Master', code: 'product_type_code', name: 'product_type_name', extra: [{ name: 'category_id', label: 'Product Category', lookup: 'product_categories', labelKey: 'category_name' }, { name: 'prefix_code', label: 'Prefix Code' }] },
+    ranges: { title: 'Range Master', code: 'range_code', name: 'range_name' },
+    collections: { title: 'Collection Master', code: 'collection_code', name: 'collection_name' },
+    currencies: { title: 'Currency Master', code: 'currency_code', name: 'currency_name', extra: [{ name: 'currency_symbol', label: 'Symbol' }, { name: 'exchange_rate', label: 'Exchange Rate' }, { name: 'is_default', label: 'Default', type: 'checkbox' }] },
+    countries: { title: 'Country Master', code: 'country_code', name: 'country_name' },
+    'payment-terms': { title: 'Payment Terms Master', code: 'payment_term_code', name: 'payment_term_name', extra: [{ name: 'credit_days', label: 'Credit Days' }] },
+    'shipping-methods': { title: 'Shipping Method Master', code: 'shipping_method_code', name: 'shipping_method_name' },
+    ports: { title: 'Port Master', code: 'port_code', name: 'port_name', extra: [{ name: 'country_id', label: 'Country', lookup: 'countries', labelKey: 'country_name' }] },
+    warehouses: { title: 'Warehouse Master', code: 'warehouse_code', name: 'warehouse_name', extra: [{ name: 'location', label: 'Location' }, { name: 'address', label: 'Address' }] },
+    suppliers: { title: 'Supplier Master', code: 'supplier_code', name: 'supplier_name', extra: [{ name: 'contact_person', label: 'Contact Person' }, { name: 'email', label: 'Email' }, { name: 'phone', label: 'Phone' }, { name: 'address', label: 'Address' }] },
+    customers: { title: 'Customer Master', code: 'customer_code', name: 'customer_name', extra: [{ name: 'contact_person', label: 'Contact Person' }, { name: 'email', label: 'Email' }, { name: 'phone', label: 'Phone' }, { name: 'address', label: 'Address' }] },
+};
